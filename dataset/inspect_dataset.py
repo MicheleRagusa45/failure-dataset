@@ -4,7 +4,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-DATASET = Path(__file__).resolve().parents[1] / "failure_gold.csv"
+DATASET = Path(__file__).resolve().with_name("failure_gold.csv")
 
 with DATASET.open(newline="", encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))

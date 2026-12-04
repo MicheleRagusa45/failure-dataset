@@ -1,64 +1,43 @@
-# Labeled Failure Dataset for Pump Patent Sentences
+# Failure Dataset
 
-This repository contains 1,000 sentence-level records annotated for whether a sentence describes a failure in the pump-patent analysis dataset accompanying the associated research paper.
+This repository contains 1,000 sentences extracted from patents related to electrically driven pumps. Each sentence is manually annotated as **Failure** if it describes a failure mode of the object, and **Non-failure** otherwise.
 
-## Files
+## Repository structure
 
-- `failure_gold.csv` — the labeled dataset.
-- `scripts/inspect_dataset.py` — a small Python example to load the CSV, summarize labels, and select labeled examples.
+```text
+dataset/
+├── failure_gold.csv
+└── inspect_dataset.py
+```
 
-## Data fields
+## Dataset fields
 
-| Field | Meaning |
+| Field | Description |
 | --- | --- |
-| `id` | Dataset record identifier. |
-| `code` | Patent publication identifier associated with the sentence. |
-| `sentence` | Sentence being classified. |
-| `failure` | Binary annotation: `1` indicates a failure-related sentence; `0` indicates otherwise. |
+| `id` | Sentence record identifier |
+| `code` | Patent publication identifier |
+| `sentence` | Patent sentence |
+| `failure` | `1` = Failure; `0` = Non-failure |
 
-## Quick start (Python)
+## Use
 
-Requires Python 3.9 or later. No third-party packages are needed.
+Open `dataset/failure_gold.csv` with a spreadsheet program or load it in Python:
 
 ```python
 import csv
-from collections import Counter
 
-with open("failure_gold.csv", newline="", encoding="utf-8") as f:
-    rows = list(csv.DictReader(f))
+with open("dataset/failure_gold.csv", newline="", encoding="utf-8") as file:
+    data = list(csv.DictReader(file))
 
-print(f"Records: {len(rows)}")
-print("Label counts:", Counter(row["failure"] for row in rows))
-
-# Show a few positive examples
-for row in (r for r in rows if r["failure"] == "1"):
-    print(row["code"], row["sentence"])
-    break
+print(f"Number of sentences: {len(data)}")
 ```
 
-Run the included summary script from the repository root:
+To print the label counts, run:
 
 ```sh
-python3 scripts/inspect_dataset.py
+python3 dataset/inspect_dataset.py
 ```
 
-## Data summary
+## Reuse
 
-- Records: 1,000
-- Label `0`: 895
-- Label `1`: 105
-- Empty fields: none in the distributed CSV
-
-The `code` values are public patent publication identifiers. The sentences are excerpts from patent documents. The annotations are dataset annotations. Please check the applicable source-document terms and the paper's data statement before reusing or redistributing the content.
-
-## Citation
-
-For anonymous peer review, cite the associated manuscript using the citation format required by the venue. Replace this section with the final paper citation and DOI after the review process, if applicable.
-
-## License and reuse
-
-No reuse license has been assigned to this dataset. Until the authors add a license and confirm rights to redistribute all included text, contact the authors for permission before reuse or redistribution. Public availability of a source patent does not automatically grant a license to this compiled dataset or its annotations.
-
-## Anonymous review note
-
-This repository is prepared as a standalone dataset artifact. Before submitting it for double-blind review, inspect the GitHub account profile, repository settings, commit metadata, CSV contents, and any linked files for identifying information. A separate account does not guarantee anonymity, and venue-specific artifact rules take precedence.
+No reuse license has been assigned. Please contact the dataset authors for permission before reusing or redistributing it. Check the applicable terms for the source patent text.
